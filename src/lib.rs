@@ -196,27 +196,13 @@ impl<T: Clone + Integer> Ratio<T> {
     /// Rounds towards minus infinity.
     #[inline]
     pub fn floor(&self) -> Ratio<T> {
-        if *self < Zero::zero() {
-            let one: T = One::one();
-            Ratio::from_integer(
-                (self.numer.clone() - self.denom.clone() + one) / self.denom.clone(),
-            )
-        } else {
-            Ratio::from_integer(self.numer.clone() / self.denom.clone())
-        }
+        Ratio::from_integer(self.numer.div_floor(&self.denom))
     }
 
     /// Rounds towards plus infinity.
     #[inline]
     pub fn ceil(&self) -> Ratio<T> {
-        if *self < Zero::zero() {
-            Ratio::from_integer(self.numer.clone() / self.denom.clone())
-        } else {
-            let one: T = One::one();
-            Ratio::from_integer(
-                (self.numer.clone() + self.denom.clone() - one) / self.denom.clone(),
-            )
-        }
+        Ratio::from_integer(self.numer.div_ceil(&self.denom))
     }
 
     /// Rounds to the nearest integer. Rounds half-way cases away from zero.

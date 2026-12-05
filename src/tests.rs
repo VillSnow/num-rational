@@ -457,6 +457,16 @@ fn test_round() {
     assert_eq!(_1.round(), _1);
     assert_eq!(_1.trunc(), _1);
 
+    assert_eq!(_MAX.ceil(), _MAX);
+    assert_eq!(_MAX.floor(), _MAX);
+    assert_eq!(_MAX.round(), _MAX);
+    assert_eq!(_MAX.trunc(), _MAX);
+
+    assert_eq!(_MIN.ceil(), _MIN);
+    assert_eq!(_MIN.floor(), _MIN);
+    assert_eq!(_MIN.round(), _MIN);
+    assert_eq!(_MIN.trunc(), _MIN);
+
     // Overflow checks
 
     let _neg1 = Ratio::from_integer(-1);
